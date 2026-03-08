@@ -58,6 +58,7 @@ Other documentation:
 Contents of this file:
  * Introduction
  * Building and Installing GASNet
+ * Building with Pixi
  * Manual control over compile and link flags
  * Basic Usage Information
  * Conduit Status
@@ -277,6 +278,35 @@ directory containing a library file for each supported conduit, as well as any
 supporting libraries.
   GASNet may also be used directly from the build directory, as a convenience to
 eliminate steps if you are making changes to GASNet or its configuration.
+
+Building with Pixi
+------------------
+As an alternative to the manual steps above, you can use Pixi
+(https://pixi.sh) to build GASNet. Pixi automatically provides all build
+dependencies (compilers, autotools, make, perl) from conda-forge, so you do
+not need to install them on your system.
+
+Install Pixi if you have not already:
+  curl -fsSL https://pixi.sh/install.sh | sh
+
+Then build GASNet with a single command:
+  pixi run build
+
+This will bootstrap the configure script (if needed), run configure for the
+SMP conduit, and build the libraries. Other available tasks:
+
+  pixi run bootstrap      Generate the configure script (skipped if present)
+  pixi run configure      Run configure for SMP-only (skipped if configured)
+  pixi run build          Bootstrap, configure (if needed), then build
+  pixi run test           Run the GASNet test suite
+  pixi run install        Install GASNet to the pixi environment prefix
+  pixi run clean          Remove build artifacts
+  pixi run distclean      Full clean (removes Makefiles, config, etc.)
+  pixi run rebootstrap    Force re-generation of the configure script
+  pixi run reconfigure    Force re-run of configure
+
+To enable additional conduits or change configure options, edit the configure
+flags in pixi.toml or use the reconfigure task after modifying it.
 
 Manual control over compile and link flags
 ==========================================
