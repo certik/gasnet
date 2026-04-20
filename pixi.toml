@@ -20,11 +20,11 @@ perl = ">=5"
 
 [tasks]
 bootstrap = { cmd = "test -f configure || ./Bootstrap -n", description = "Generate configure script (skipped if already present)" }
-configure = { cmd = "test -f smp-conduit/Makefile || ./configure --prefix=$CONDA_PREFIX --disable-mpi --disable-udp --disable-ibv --disable-ofi --disable-ucx", depends-on = ["bootstrap"], description = "Configure GASNet for SMP-only build (skipped if already configured)" }
+configure = { cmd = "test -f smp-conduit/Makefile || ./configure --prefix=$CONDA_PREFIX --disable-mpi --disable-mpi-compat --disable-udp --disable-ibv --disable-ofi --disable-ucx", depends-on = ["bootstrap"], description = "Configure GASNet for SMP-only build (skipped if already configured)" }
 build = { cmd = "make -j$(sysctl -n hw.logicalcpu 2>/dev/null || nproc)", depends-on = ["configure"], description = "Build GASNet" }
 test = { cmd = "make check", description = "Run GASNet test suite" }
 install = { cmd = "make install", description = "Install GASNet to $CONDA_PREFIX" }
 clean = "make clean"
 distclean = "make distclean"
 rebootstrap = { cmd = "./Bootstrap -y -n", description = "Force re-bootstrap (regenerates configure even if present)" }
-reconfigure = { cmd = "./configure --prefix=$CONDA_PREFIX --disable-mpi --disable-udp --disable-ibv --disable-ofi --disable-ucx", description = "Force re-configure (runs configure unconditionally)" }
+reconfigure = { cmd = "./configure --prefix=$CONDA_PREFIX --disable-mpi --disable-mpi-compat --disable-udp --disable-ibv --disable-ofi --disable-ucx", description = "Force re-configure (runs configure unconditionally)" }
